@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | To-Do List</title>
+<link rel="stylesheet" href="Style.css">
+<script src="Script.js" defer></script>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+        <h1>TaskFlow<span>.</span></h1>
+        <p class="subtitle">Make space for what matters.</p>
+      </div>
+      <div class="date" id="today"></div>
+    </header>
+
+    <section class="summary" aria-label="Task summary">
+      <div><span>Total tasks</span><strong id="total">0</strong></div>
+      <div><span>Completed</span><strong id="completed">0</strong></div>
+      <div><span>Remaining</span><strong id="remaining">0</strong></div>
+    </section>
+
+    <form id="task-form" class="task-form">
+      <label class="sr-only" for="task-input">New task</label>
+      <input id="task-input" type="text"
+             placeholder="What do you need to do?" maxlength="160" required>
+      <button type="submit" class="add-button">+ Add task</button>
+    </form>
+
+    <div class="toolbar">
+      <h2>My tasks</h2>
+      <div class="filters" aria-label="Filter tasks">
+        <button type="button" class="filter active" data-filter="all">All</button>
+        <button type="button" class="filter" data-filter="active">Active</button>
+        <button type="button" class="filter" data-filter="completed">Done</button>
+      </div>
+    </div>
+
+    <p id="message" class="message" role="status"></p>
+    <ul id="task-list" class="task-list"></ul>
+
+    <footer>
+      <span>Small steps. Consistent progress.</span>
+      <button type="button" id="clear-completed" class="clear-button">
+        Clear completed
+      </button>
+    </footer>
+  </main>
+</body>
+</html>
